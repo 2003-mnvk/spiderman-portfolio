@@ -191,7 +191,7 @@ function Projects() {
               </span>
 
               <span className="case-status classified-status">
-                ● CLASSIFIED
+                E-Commerce Platform
               </span>
 
             </div>
@@ -199,7 +199,7 @@ function Projects() {
             <div className="project-image future-image">
 
               <div className="project-image-overlay">
-                <span>REDACTED</span>
+                <span>E-COMMERCE</span>
               </div>
 
             </div>
@@ -207,25 +207,23 @@ function Projects() {
             <div className="project-content">
 
               <span className="project-category">
-                NEXT MISSION
+                Backend (Node.js)
               </span>
 
               <h3>
-                Classified Project
+                E-Commerce Platform
               </h3>
 
               <p>
-                A new mission is currently under
-                development. Details will be revealed
-                when the web is ready.
+                E-Commerce Platform Focused more on Node.js and backend development 
               </p>
 
               <div className="tech-stack">
 
-                <span>React</span>
-                <span>Node.js</span>
-                <span>AI</span>
-                <span>Cloud</span>
+                <span>Classified</span>
+                <span>Classified</span>
+                <span>Classified</span>
+                <span>Classified</span>
 
               </div>
 
