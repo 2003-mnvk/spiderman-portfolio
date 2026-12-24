@@ -72,7 +72,7 @@ function Projects() {
               <div className="project-actions">
 
                 <a
-                  href="YOUR_EXISTING_FINANCE_LIVE_URL"
+                  href="https://finance-tracker-878o.onrender.com/"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -81,7 +81,7 @@ function Projects() {
                 </a>
 
                 <a
-                  href="YOUR_EXISTING_FINANCE_GITHUB_URL"
+                  href="https://github.com/2003-mnvk/p2-financeTracker-frontend.git"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -152,7 +152,7 @@ function Projects() {
               <div className="project-actions">
 
                 <a
-                  href="YOUR_EXISTING_URL_SHORTENER_LIVE_URL"
+                  href="https://url-shortener-frontend-rjql.onrender.com/"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -161,7 +161,7 @@ function Projects() {
                 </a>
 
                 <a
-                  href="YOUR_EXISTING_URL_SHORTENER_GITHUB_URL"
+                  href="https://github.com/2003-mnvk/url-shortener-frontend.git"
                   target="_blank"
                   rel="noreferrer"
                 >
