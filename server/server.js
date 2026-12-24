@@ -13,7 +13,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: true,
+    origin: "https://karthikeya-portfolio.amplify.app",
     methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
