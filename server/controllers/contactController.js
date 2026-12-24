@@ -2,9 +2,14 @@ import Contact from "../models/Contact.js";
 
 export const createContact = async (req, res) => {
   try {
-    const { name, email, message } = req.body;
+    let body = req.body;
 
-    console.log("Contact body type:", typeof req.body, "Keys:", Object.keys(req.body || {}));
+    // Handle JSON arriving as a string
+    if (typeof body === "string") {
+      body = JSON.parse(body);
+    }
+
+    const { name, email, message } = body || {};
 
     if (!name || !email || !message) {
       return res.status(400).json({
@@ -19,15 +24,15 @@ export const createContact = async (req, res) => {
       message,
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: "Transmission received successfully.",
       contact,
     });
   } catch (error) {
-    console.error(error);
+    console.error("Contact submission error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Server error. Please try again later.",
     });
