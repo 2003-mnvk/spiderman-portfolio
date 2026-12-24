@@ -1,0 +1,15 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+    commands:
+      - cd "$CODEBUILD_SRC_DIR/server"
+      - npm install --omit=dev
+
+  build:
+    commands:
+      - cd "$CODEBUILD_SRC_DIR/server"
+      - zip -r "$CODEBUILD_SRC_DIR/deployment.zip" . -x "*.git*" "node_modules/.cache/*"
+      - aws lambda update-function-code --function-name karthikeya-portfolio-api --zip-file fileb://$CODEBUILD_SRC_DIR/deployment.zip --region ap-southeast-2
