@@ -4,6 +4,8 @@ export const createContact = async (req, res) => {
   try {
     const { name, email, message } = req.body;
 
+    console.log("Contact body type:", typeof req.body, "Keys:", Object.keys(req.body || {}));
+
     if (!name || !email || !message) {
       return res.status(400).json({
         success: false,
