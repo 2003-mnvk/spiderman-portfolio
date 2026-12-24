@@ -1,10 +1,15 @@
+
 import Contact from "../models/Contact.js";
 
 export const createContact = async (req, res) => {
   try {
     let body = req.body;
 
-    // Handle JSON arriving as a string
+    // Convert Buffer or string into a JSON object
+    if (Buffer.isBuffer(body)) {
+      body = body.toString("utf8");
+    }
+
     if (typeof body === "string") {
       body = JSON.parse(body);
     }
