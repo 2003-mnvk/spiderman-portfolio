@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import axios from "axios";
 import Reveal from "./Reveal";
@@ -16,7 +17,6 @@ function Contact() {
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
 
-
   // ================================
   // HANDLE CHANGE
   // ================================
@@ -27,7 +27,6 @@ function Contact() {
       [e.target.name]: e.target.value,
     });
   };
-
 
   // ================================
   // HANDLE SUBMIT
@@ -50,7 +49,7 @@ function Contact() {
       setStatus("");
 
       const response = await axios.post(
-        `${import.meta.env.VITE_API_URL}/contact`,
+        `${import.meta.env.VITE_API_URL}/api/contact`,
         formData
       );
 
@@ -63,7 +62,6 @@ function Contact() {
       });
 
     } catch (error) {
-
       console.error(error);
 
       setStatus(
@@ -72,134 +70,83 @@ function Contact() {
       );
 
     } finally {
-
       setLoading(false);
-
     }
   };
-
 
   return (
     <section
       id="contact"
       className="contact-section"
     >
-
       <Reveal>
-
         <div className="section-title">
-
           <p>CHAPTER 05</p>
-
           <h2>SEND A WEB</h2>
-
         </div>
-
 
         <p className="contact-intro">
           Got an idea, opportunity or mission?
           Send a transmission.
         </p>
 
-
         <div className="contact-container">
 
-          {/* ================================ */}
           {/* CONTACT INFO */}
-          {/* ================================ */}
 
           <div className="contact-info">
-
             <span className="contact-label">
               OPEN CHANNEL
             </span>
-
 
             <h3>
               LET'S BUILD
               <span> SOMETHING.</span>
             </h3>
 
-
             <p>
               Whether it's a project, opportunity or simply
               a conversation about technology, my inbox is open.
             </p>
 
-
             <div className="contact-details">
-
               <div className="contact-detail">
-
-                <span>
-                  EMAIL
-                </span>
-
+                <span>EMAIL</span>
                 <strong>
                   mnvkarthikeya@gmail.com
                 </strong>
-
               </div>
 
-
               <div className="contact-detail">
-
-                <span>
-                  LOCATION
-                </span>
-
-                <strong>
-                  HYDERABAD, INDIA
-                </strong>
-
+                <span>LOCATION</span>
+                <strong>HYDERABAD, INDIA</strong>
               </div>
 
-
               <div className="contact-detail">
-
-                <span>
-                  STATUS
-                </span>
-
+                <span>STATUS</span>
                 <strong className="available">
                   ● AVAILABLE FOR OPPORTUNITIES
                 </strong>
-
               </div>
-
             </div>
-
           </div>
 
-
-          {/* ================================ */}
           {/* CONTACT FORM */}
-          {/* ================================ */}
 
           <form
             className="contact-form"
             onSubmit={handleSubmit}
           >
-
             <div className="form-header">
-
-              <span>
-                TRANSMISSION
-              </span>
-
-              <span>
-                SECURE CHANNEL
-              </span>
-
+              <span>TRANSMISSION</span>
+              <span>SECURE CHANNEL</span>
             </div>
-
 
             <div className="form-body">
 
               {/* NAME */}
 
               <div className="form-group">
-
                 <label htmlFor="name">
                   YOUR NAME
                 </label>
@@ -212,14 +159,11 @@ function Contact() {
                   value={formData.name}
                   onChange={handleChange}
                 />
-
               </div>
-
 
               {/* EMAIL */}
 
               <div className="form-group">
-
                 <label htmlFor="email">
                   EMAIL ADDRESS
                 </label>
@@ -232,14 +176,11 @@ function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                 />
-
               </div>
-
 
               {/* MESSAGE */}
 
               <div className="form-group">
-
                 <label htmlFor="message">
                   MESSAGE
                 </label>
@@ -252,9 +193,7 @@ function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                 ></textarea>
-
               </div>
-
 
               {/* SUBMIT */}
 
@@ -263,7 +202,6 @@ function Contact() {
                 className="send-button"
                 disabled={loading}
               >
-
                 {loading
                   ? "TRANSMITTING..."
                   : "SHOOT THE WEB"
@@ -272,9 +210,7 @@ function Contact() {
                 {!loading && (
                   <span>→</span>
                 )}
-
               </button>
-
 
               {/* STATUS */}
 
@@ -285,32 +221,18 @@ function Contact() {
               )}
 
             </div>
-
           </form>
-
         </div>
-
 
         {/* FOOTER */}
 
         <div className="contact-bottom">
-
-          <span>
-            KM © 2026
-          </span>
-
-          <span>
-            BUILT WITH CODE & COFFEE
-          </span>
-
-          <span>
-            🕷️
-          </span>
-
+          <span>KM © 2026</span>
+          <span>BUILT WITH CODE & COFFEE</span>
+          <span>🕷️</span>
         </div>
 
       </Reveal>
-
     </section>
   );
 }
